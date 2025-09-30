@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Lucifer Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background-attachment: fixed;
+            font-family: 'Arial', sans-serif;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            object-fit: cover;
+        }
+
+        .brand-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .welcome-user {
+            font-size: 1.1em;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .logout-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(45deg, #ee5a24, #ff6b6b);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(238, 90, 36, 0.4);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .dashboard-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .flash-messages {
+            margin-bottom: 30px;
+        }
+
+        .flash-message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .flash-message.success {
+            background: rgba(52, 199, 89, 0.2);
+            border: 1px solid rgba(52, 199, 89, 0.5);
+            color: #34c759;
+        }
+
+        .flash-message.error {
+            background: rgba(255, 59, 48, 0.2);
+            border: 1px solid rgba(255, 59, 48, 0.5);
+            color: #ff3b30;
+        }
+
+        .flash-message.info {
+            background: rgba(0, 122, 255, 0.2);
+            border: 1px solid rgba(0, 122, 255, 0.5);
+            color: #007aff;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .tool-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .tool-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .tool-icon {
+            font-size: 2em;
+        }
+
+        .tool-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .tool-description {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .form-control:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #007aff, #5856d6);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 122, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #5856d6, #007aff);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 122, 255, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #34c759, #30d158);
+            color: white;
+            box-shadow: 0 5px 15px rgba(52, 199, 89, 0.3);
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(45deg, #30d158, #34c759);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(52, 199, 89, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #ff3b30, #ff6b6b);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 59, 48, 0.3);
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(45deg, #ff6b6b, #ff3b30);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 59, 48, 0.4);
+        }
+
+        .result-section {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .result-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .post-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .post-id {
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 8px;
+        }
+
+        .post-message {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .post-time {
+            font-size: 0.8em;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .quick-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .quick-link {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .quick-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .dashboard-title {
+                font-size: 2em;
+            }
+            
+            .quick-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-section">
+            <img src="{{ url_for('static', filename='images/6566072d698ec8c6fb84220a7b944450.jpg') }}" alt="Logo" class="logo">
+            <div class="brand-text">LUCIFER TOOL</div>
+        </div>
+        
+        <div class="user-section">
+            <div class="welcome-user">Welcome, {{ username }}!</div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 class="dashboard-title">🚀 Tool Dashboard</h1>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="tools-grid">
+            <!-- Token Checker Tool -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">🔍</div>
+                    <div class="tool-title">Token Checker</div>
+                </div>
+                <div class="tool-description">
+                    Check if your Facebook access token is valid and get user information.
+                </div>
+                
+                <form action="{{ url_for('token_checker') }}" method="post">
+                    <div class="form-group">
+                        <label for="token">Facebook Access Token:</label>
+                        <input type="text" class="form-control" name="token" placeholder="Enter your Facebook access token" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Check Token</button>
+                </form>
+                
+                {% if token_result %}
+                    <div class="result-section">
+                        <div class="result-title">Token Check Result:</div>
+                        <p><strong>Status:</strong> {{ token_result.status }}</p>
+                        <p><strong>Message:</strong> {{ token_result.message }}</p>
+                        {% if token_result.data %}
+                            <p><strong>User Name:</strong> {{ token_result.data.name }}</p>
+                            <p><strong>User ID:</strong> {{ token_result.data.id }}</p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Show Posts Tool -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">📱</div>
+                    <div class="tool-title">Show All Posts</div>
+                </div>
+                <div class="tool-description">
+                    Fetch and display all your Facebook posts with details.
+                </div>
+                
+                <form action="{{ url_for('show_posts') }}" method="post">
+                    <div class="form-group">
+                        <label for="token">Facebook Access Token:</label>
+                        <input type="text" class="form-control" name="token" placeholder="Enter your Facebook access token" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">Fetch Posts</button>
+                </form>
+                
+                {% if posts_result %}
+                    <div class="result-section">
+                        <div class="result-title">Posts Result:</div>
+                        <p><strong>Status:</strong> {{ posts_result.status }}</p>
+                        <p><strong>Message:</strong> {{ posts_result.message }}</p>
+                        
+                        {% if posts_result.posts %}
+                            {% for post in posts_result.posts %}
+                                <div class="post-item">
+                                    <div class="post-id">Post ID: {{ post.id }}</div>
+                                    <div class="post-message">
+                                        {{ post.message or post.story or 'No text content available' }}
+                                    </div>
+                                    <div class="post-time">Created: {{ post.created_time }}</div>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="quick-links">
+            <a href="{{ url_for('group_uid_fetcher') }}" class="quick-link">
+                👥 Group UID Fetcher
+            </a>
+            <a href="{{ url_for('post_commenter') }}" class="quick-link">
+                💬 Post Commenter
+            </a>
+            <a href="{{ url_for('health_check') }}" class="quick-link">
+                ⚡ Health Check
+            </a>
+        </div>
+    </div>
+</body>
+</html>

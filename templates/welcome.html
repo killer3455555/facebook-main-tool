@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Lucifer Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(45deg, #1a1a2e, #16213e, #0f0f23);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .logo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 3px solid #ff2d55;
+            animation: logoGlow 3s ease-in-out infinite alternate;
+            object-fit: cover;
+        }
+
+        @keyframes logoGlow {
+            0% { 
+                box-shadow: 0 0 20px #ff2d55, 0 0 40px #ff2d55, 0 0 60px #ff2d55;
+                transform: scale(1);
+            }
+            100% { 
+                box-shadow: 0 0 30px #5856d6, 0 0 60px #5856d6, 0 0 90px #5856d6;
+                transform: scale(1.05);
+            }
+        }
+
+        .welcome-text {
+            font-size: 4em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            animation: colorCycle 5s infinite, textPulse 2s ease-in-out infinite;
+            text-shadow: 0 0 20px currentColor;
+        }
+
+        @keyframes colorCycle {
+            0% { color: #ff2d55; }
+            20% { color: #5856d6; }
+            40% { color: #007aff; }
+            60% { color: #34c759; }
+            80% { color: #ff9500; }
+            100% { color: #ff2d55; }
+        }
+
+        @keyframes textPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 2s ease-out 1s forwards;
+            color: #cccccc;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .button-container {
+            opacity: 0;
+            animation: fadeInUp 2s ease-out 2s forwards;
+        }
+
+        .login-button {
+            display: inline-block;
+            padding: 20px 40px;
+            background: linear-gradient(45deg, #ff2d55, #5856d6);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 45, 85, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 45, 85, 0.5);
+            background: linear-gradient(45deg, #5856d6, #007aff);
+        }
+
+        .login-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .login-button:hover::before {
+            left: 100%;
+        }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .features-preview {
+            margin-top: 50px;
+            opacity: 0;
+            animation: fadeInUp 2s ease-out 3s forwards;
+        }
+
+        .features-list {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .welcome-text {
+                font-size: 2.5em;
+            }
+            
+            .subtitle {
+                font-size: 1.2em;
+            }
+            
+            .login-button {
+                padding: 15px 30px;
+                font-size: 1.1em;
+            }
+            
+            .features-list {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='images/ee3eca8923ea4714dfd76a18ba29558c.jpg') }}" alt="Lucifer Logo" class="logo">
+        </div>
+        
+        <div class="welcome-text">WELCOME TO MY TOOL</div>
+        
+        <div class="subtitle">
+            Advanced Facebook Automation & Management System
+        </div>
+        
+        <div class="button-container">
+            <a href="{{ url_for('login') }}" class="login-button">
+                🔑 Enter with Access Key
+            </a>
+        </div>
+        
+        <div class="features-preview">
+            <h3>Available Features:</h3>
+            <div class="features-list">
+                <div class="feature-item">🔍 Token Checker</div>
+                <div class="feature-item">📱 Show All Posts</div>
+                <div class="feature-item">💬 Post Commenter</div>
+                <div class="feature-item">👥 Group UID Fetcher</div>
+                <div class="feature-item">⏰ 24/7 Uptime</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            const size = Math.random() * 5 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            
+            document.getElementById('particles').appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 6000);
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 300);
+        
+        // Add some initial particles
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createParticle, i * 200);
+        }
+    </script>
+</body>
+</html>
